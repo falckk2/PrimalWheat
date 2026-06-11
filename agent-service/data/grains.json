@@ -1,0 +1,122 @@
+{
+  "grains": [
+    {
+      "id": "olandsvete",
+      "name_sv": "Ölandsvete",
+      "name_en": "Öland wheat",
+      "type": "Landrace spring wheat (Triticum aestivum)",
+      "description_en": "A Swedish landrace wheat from the island of Öland, cultivated since the 19th century. Known for its rich, nutty flavour and golden colour. A cornerstone of the Swedish heritage-grain revival, famously used by Skåne sourdough bakeries.",
+      "description_sv": "Ett svenskt lantvete från Öland, odlat sedan 1800-talet. Känt för sin rika, nötiga smak och gyllene färg. En hörnsten i den svenska kulturspannmålsrörelsen, omtalat i skånska surdegsbagerier.",
+      "gluten_strength": "moderate",
+      "gluten_notes": "Contains gluten. Gluten is weaker and more extensible than modern wheat — doughs benefit from gentle handling, shorter mixing and longer cold fermentation. Not suitable for celiacs.",
+      "nutrition_per_100g": {
+        "protein_g": 12.5,
+        "fiber_g": 9.0,
+        "notable": "Higher in minerals (zinc, iron, magnesium) and carotenoids than modern wheat; high whole-grain fibre."
+      },
+      "best_uses": ["sourdough bread", "rustic loaves", "crispbread", "porridge", "whole-grain baking"],
+      "baking_tips": "Use slightly less water than modern bread flour, mix gently, and prefer long cold proofing. Excellent flavour as 30-100% of the flour in sourdough."
+    },
+    {
+      "id": "spelt",
+      "name_sv": "Dinkel (speltvete)",
+      "name_en": "Spelt",
+      "type": "Hulled ancient wheat (Triticum spelta)",
+      "description_en": "One of the oldest cultivated wheats in Europe, grown in Scandinavia since the Iron Age. Mild, slightly sweet and nutty. The most accessible ancient grain for bakers transitioning from modern wheat.",
+      "description_sv": "Ett av Europas äldsta odlade veteslag, odlat i Skandinavien sedan järnåldern. Mild, lätt söt och nötig smak. Det mest lättanvända kulturspannmålet för bagare som är vana vid modernt vete.",
+      "gluten_strength": "moderate",
+      "gluten_notes": "Contains gluten. More water-soluble and fragile than modern wheat gluten — easy to overmix. Some people with mild wheat sensitivity (not celiac disease) report tolerating spelt better, but it is NOT safe for celiacs.",
+      "nutrition_per_100g": {
+        "protein_g": 14.5,
+        "fiber_g": 8.8,
+        "notable": "High protein, good levels of manganese, phosphorus, niacin; more soluble fibre than common wheat."
+      },
+      "best_uses": ["bread", "buns and pastries", "pasta", "pancakes", "porridge", "whole berries in salads"],
+      "baking_tips": "Reduce mixing time and add water carefully — spelt dough turns sticky if overhydrated. Works in most recipes as a 1:1 wheat substitute with ~10-15% less liquid."
+    },
+    {
+      "id": "emmer",
+      "name_sv": "Emmer",
+      "name_en": "Emmer",
+      "type": "Hulled ancient wheat (Triticum dicoccum)",
+      "description_en": "A 10,000-year-old hulled wheat of the Fertile Crescent, grown in Scandinavia during the Bronze Age. Deep, earthy, slightly tannic flavour. Dense crumb — prized for flatbreads, porridge and flavour-forward sourdough.",
+      "description_sv": "Ett 10 000 år gammalt skalvete från den bördiga halvmånen, odlat i Skandinavien under bronsåldern. Djup, jordig, lätt sträv smak. Tät inkråm — uppskattat till tunnbröd, gröt och smakrika surdegsbröd.",
+      "gluten_strength": "weak",
+      "gluten_notes": "Contains gluten, but weak and inelastic. Pure emmer loaves are dense; blend with stronger flour for lighter bread. Not suitable for celiacs.",
+      "nutrition_per_100g": {
+        "protein_g": 13.8,
+        "fiber_g": 10.0,
+        "notable": "Rich in antioxidants (lutein), resistant starch, magnesium and zinc; lower glycemic response than modern wheat."
+      },
+      "best_uses": ["flatbreads", "porridge", "pasta", "blending into sourdough (20-40%)", "whole berries in stews"],
+      "baking_tips": "Best as 20-40% of a blend with bread wheat or Ölandsvete. For 100% emmer, bake flatbreads, crackers or tin loaves rather than free-standing boules."
+    },
+    {
+      "id": "einkorn",
+      "name_sv": "Enkorn",
+      "name_en": "Einkorn",
+      "type": "Hulled ancient wheat (Triticum monococcum)",
+      "description_en": "The oldest cultivated wheat on Earth — the original domesticated grain. Small golden kernels, intensely nutty and sweet. The most nutrient-dense wheat, with very delicate gluten.",
+      "description_sv": "Världens äldsta odlade vete — det första domesticerade spannmålet. Små gyllene kärnor, intensivt nötig och söt smak. Det mest näringstäta vetet, med mycket svagt gluten.",
+      "gluten_strength": "very weak",
+      "gluten_notes": "Contains gluten of a different composition (lacks certain D-genome glutenins), which makes dough sticky and slack. Some research suggests different immunoreactivity, but it is absolutely NOT safe for celiacs.",
+      "nutrition_per_100g": {
+        "protein_g": 18.0,
+        "fiber_g": 8.7,
+        "notable": "Highest protein of all wheats; exceptional carotenoid (lutein) levels, high phosphorus, potassium, B-vitamins; more easily digested starch."
+      },
+      "best_uses": ["pancakes", "cookies and crackers", "porridge", "quick breads", "low-knead sourdough", "blending for flavour"],
+      "baking_tips": "Use ~15-20% less water, knead minimally (gluten breaks down with mixing), and expect a flatter loaf with superb flavour. Shines in unleavened and enriched baking."
+    },
+    {
+      "id": "ragkorn",
+      "name_sv": "Råg (kulturråg)",
+      "name_en": "Heritage rye",
+      "type": "Heritage rye varieties (Secale cereale)",
+      "description_en": "Old Nordic rye varieties such as Midsommarråg, traditionally grown across Sweden. Deep, malty, slightly sour flavour. The backbone of Scandinavian crispbread and dark sourdough traditions.",
+      "description_sv": "Gamla nordiska rågsorter som Midsommarråg, traditionellt odlade i hela Sverige. Djup, maltig, lätt syrlig smak. Ryggraden i skandinavisk knäckebröds- och rågsurdegstradition.",
+      "gluten_strength": "very weak",
+      "gluten_notes": "Contains gluten (secalins). Rye gluten does not form an elastic network — rye breads rely on pentosans and sourdough acidity for structure. Not suitable for celiacs.",
+      "nutrition_per_100g": {
+        "protein_g": 10.3,
+        "fiber_g": 15.0,
+        "notable": "Very high fibre, rich in lignans and fructans; strong satiety effect and slow glycemic response."
+      },
+      "best_uses": ["crispbread (knäckebröd)", "dark sourdough rye", "scalded-flour breads", "porridge"],
+      "baking_tips": "Always use sourdough for rye-dominant breads — acidity is needed for structure. Scald part of the flour for moist, long-keeping loaves."
+    },
+    {
+      "id": "naket_korn",
+      "name_sv": "Naket korn",
+      "name_en": "Naked barley",
+      "type": "Hull-less heritage barley (Hordeum vulgare var. nudum)",
+      "description_en": "An ancient hull-less barley grown in Scandinavia since the Stone Age. Mild, rounded grain flavour. Mostly used for porridge, whole-grain dishes and as a flavour/fibre booster in baking.",
+      "description_sv": "Ett urgammalt skallöst korn odlat i Skandinavien sedan stenåldern. Mild, rund sädessmak. Används främst till gröt, matgryn och som smak- och fiberhöjare i bakning.",
+      "gluten_strength": "none-elastic (contains hordein)",
+      "gluten_notes": "Barley contains hordein, a gluten protein — NOT gluten-free and not safe for celiacs, but forms no elastic dough network.",
+      "nutrition_per_100g": {
+        "protein_g": 11.0,
+        "fiber_g": 14.5,
+        "notable": "Exceptional beta-glucan content (cholesterol-lowering, blood-sugar-stabilising); high in selenium."
+      },
+      "best_uses": ["porridge", "whole berries instead of rice", "blending 10-20% into bread", "flatbread"],
+      "baking_tips": "Use up to 20% in wheat doughs for a moist crumb and nutty depth. Whole kernels need soaking and ~40 min simmering."
+    }
+  ],
+  "tools": [
+    {
+      "id": "electric_stone_mill",
+      "name_sv": "Elektrisk stenkvarn",
+      "name_en": "Electric stone mill",
+      "advice_en": "Grinds whole kernels into flour at home with stone milling that preserves the germ and nutrients. Choose by hopper capacity (household: 1-2 kg) and motor power (300-600 W). Freshly milled flour should rest 24-48 h or be used immediately for milder flavour.",
+      "advice_sv": "Maler hela kärnor till mjöl hemma med stenmalning som bevarar grodd och näringsämnen. Välj efter behållarens kapacitet (hushåll: 1-2 kg) och motoreffekt (300-600 W). Nymalet mjöl bör vila 24-48 h eller användas direkt för mildare smak."
+    },
+    {
+      "id": "flaker",
+      "name_sv": "Flingvals / gryntillverkare",
+      "name_en": "Grain flaker",
+      "advice_en": "Rolls whole kernels into fresh flakes for porridge and muesli — works beautifully with naked barley, spelt and emmer. Manual or electric models available.",
+      "advice_sv": "Valsar hela kärnor till färska flingor för gröt och müsli — fungerar utmärkt med naket korn, dinkel och emmer. Finns som manuella och elektriska modeller."
+    }
+  ]
+}
