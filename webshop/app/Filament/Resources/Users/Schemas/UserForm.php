@@ -24,7 +24,9 @@ class UserForm
                 DateTimePicker::make('email_verified_at'),
                 TextInput::make('password')
                     ->password()
-                    ->required(),
+                    ->required(fn (string $operation): bool => $operation === 'create')
+                    ->dehydrated(fn (?string $state): bool => filled($state))
+                    ->helperText('Leave blank to keep the current password.'),
                 Select::make('role')
                     ->options(Role::class)
                     ->default('consumer')

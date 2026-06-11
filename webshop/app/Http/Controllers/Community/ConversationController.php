@@ -15,7 +15,7 @@ class ConversationController extends Controller
     {
         $conversations = Conversation::query()
             ->involving($request->user())
-            ->with(['consumer', 'farmer', 'messages' => fn ($q) => $q->latest()->limit(1)])
+            ->with(['consumer', 'farmer', 'messages' => fn ($q) => $q->latest('id')->limit(1)])
             ->latest('updated_at')
             ->paginate(15);
 

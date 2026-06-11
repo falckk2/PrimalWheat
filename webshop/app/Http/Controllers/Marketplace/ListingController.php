@@ -88,13 +88,25 @@ class ListingController extends Controller
 
         $data = $request->validated();
 
+        // Preserve already-sold quantity: editing must not resurrect stock
+        // that fixed-price buyers have purchased.
+        $sold = (float) $listing->quantity_total - (float) $listing->quantity_available;
+        if ((float) $data['quantity_total'] < $sold) {
+            throw \Illuminate\Validation\ValidationException::withMessages([
+                'quantity_total' => __('You have already sold :sold :unit — the total cannot be lower than that.', [
+                    'sold' => $sold,
+                    'unit' => $listing->unit,
+                ]),
+            ]);
+        }
+
         $listing->update([
             'title' => $data['title'],
             'description' => $data['description'],
             'grain_type' => $data['grain_type'] ?? null,
             'harvest_year' => $data['harvest_year'] ?? null,
             'quantity_total' => $data['quantity_total'],
-            'quantity_available' => $data['quantity_total'],
+            'quantity_available' => (float) $data['quantity_total'] - $sold,
             'unit' => $data['unit'],
             'price_ore' => Money::toOre($data['price']),
             'buy_now_price_ore' => isset($data['buy_now_price']) ? Money::toOre($data['buy_now_price']) : null,
