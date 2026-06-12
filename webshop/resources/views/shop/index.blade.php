@@ -32,9 +32,14 @@
         @forelse ($products as $product)
             <a href="{{ route('shop.show', $product) }}"
                class="group rounded-lg border border-stone-200 bg-white p-5 shadow-sm transition hover:shadow-md">
-                <div class="mb-3 flex h-32 items-center justify-center rounded bg-amber-50 text-5xl">
-                    {{ $product->category->section === 'tools' ? '⚙️' : '🌾' }}
-                </div>
+                @if ($product->image_path)
+                    <img src="{{ Storage::url($product->image_path) }}" alt="{{ $product->name() }}"
+                         class="mb-3 h-32 w-full rounded object-cover">
+                @else
+                    <div class="mb-3 flex h-32 items-center justify-center rounded bg-amber-50 text-5xl">
+                        {{ $product->category->section === 'tools' ? '⚙️' : '🌾' }}
+                    </div>
+                @endif
                 <p class="text-xs uppercase tracking-wide text-stone-500">{{ $product->category->name() }}</p>
                 <h2 class="text-lg font-semibold group-hover:text-amber-800">{{ $product->name() }}</h2>
                 <div class="mt-2 flex items-center justify-between">

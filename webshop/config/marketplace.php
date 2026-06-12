@@ -9,4 +9,9 @@ return [
 
     // How long after the last close-run an auction may run (safety cap, days).
     'max_auction_days' => 30,
+
+    // Anti-sniping (Tradera-style): a bid placed within the window extends
+    // the auction so that at least `extension` minutes remain.
+    'sniping_window_minutes' => (int) env('MARKETPLACE_SNIPING_WINDOW', 5),
+    'sniping_extension_minutes' => (int) env('MARKETPLACE_SNIPING_EXTENSION', 5),
 ];

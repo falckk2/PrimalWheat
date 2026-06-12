@@ -9,9 +9,11 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
     # LLM
-    llm_provider: str = "anthropic"  # "anthropic" | "fake" (tests / offline dev)
+    llm_provider: str = "anthropic"  # "anthropic" | "ollama" (local) | "fake" (tests)
     anthropic_api_key: str = ""
     anthropic_model: str = "claude-haiku-4-5-20251001"
+    ollama_model: str = "llama3.2"
+    ollama_base_url: str = "http://localhost:11434"
 
     # Auth between the webshop and this service
     agent_api_key: str = "dev-key"

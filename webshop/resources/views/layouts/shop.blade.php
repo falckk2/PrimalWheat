@@ -90,10 +90,26 @@
             <p>© {{ date('Y') }} PrimalWheat — {{ __('Heritage grains from Swedish farmers') }}</p>
             <p>
                 <a href="{{ route('faq.index') }}" class="hover:text-white">{{ __('FAQ') }}</a> ·
-                <a href="{{ route('requests.index') }}" class="hover:text-white">{{ __('Requests') }}</a>
+                <a href="{{ route('requests.index') }}" class="hover:text-white">{{ __('Requests') }}</a> ·
+                <a href="{{ route('legal.terms') }}" class="hover:text-white">{{ __('Terms & conditions') }}</a> ·
+                <a href="{{ route('legal.privacy') }}" class="hover:text-white">{{ __('Privacy policy') }}</a>
             </p>
         </div>
     </footer>
+
+    <div x-data="{ seen: localStorage.getItem('cookie-notice') === '1' }" x-show="!seen" x-cloak
+         class="fixed inset-x-0 bottom-0 z-40 border-t border-stone-300 bg-white/95 p-4 text-sm text-stone-700 shadow-lg">
+        <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3">
+            <p>
+                {{ __('We only use strictly necessary cookies (session, cart, language). No tracking.') }}
+                <a href="{{ route('legal.privacy') }}" class="text-amber-800 underline">{{ __('Read more') }}</a>
+            </p>
+            <button @click="localStorage.setItem('cookie-notice', '1'); seen = true"
+                    class="rounded bg-amber-700 px-4 py-1.5 text-white hover:bg-amber-600">
+                {{ __('OK') }}
+            </button>
+        </div>
+    </div>
 
     <x-chat-widget />
 </body>

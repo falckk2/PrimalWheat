@@ -42,6 +42,11 @@
                 @if ($listing->harvest_year) · {{ __('Harvest') }} {{ $listing->harvest_year }} @endif
             </p>
 
+            @if ($listing->image_path)
+                <img src="{{ Storage::url($listing->image_path) }}" alt="{{ $listing->title }}"
+                     class="mt-6 max-h-96 w-full rounded-lg object-cover">
+            @endif
+
             <div class="prose mt-6 max-w-none text-stone-700">{!! nl2br(e($listing->description)) !!}</div>
 
             @if ($allowsBidding && $listing->bids->isNotEmpty())

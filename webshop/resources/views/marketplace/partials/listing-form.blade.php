@@ -44,6 +44,15 @@
                       class="mt-1 w-full rounded border-stone-300 focus:border-amber-500 focus:ring-amber-500">{{ old('description', $listing?->description) }}</textarea>
         </div>
 
+        <div class="sm:col-span-2">
+            <label class="block text-sm text-stone-600" for="image">{{ __('Photo') }}</label>
+            <input id="image" name="image" type="file" accept="image/*"
+                   class="mt-1 w-full rounded border border-stone-300 bg-white p-2 text-sm">
+            @if ($listing?->image_path)
+                <img src="{{ Storage::url($listing->image_path) }}" alt="" class="mt-2 h-24 rounded object-cover">
+            @endif
+        </div>
+
         <div>
             <label class="block text-sm text-stone-600" for="grain_type">{{ __('Grain type') }}</label>
             <select id="grain_type" name="grain_type" class="mt-1 w-full rounded border-stone-300">

@@ -21,6 +21,17 @@ def build_chat_model(settings: Settings) -> BaseChatModel:
             ]
         )
 
+    if settings.llm_provider == "ollama":
+        # Local model server for development — no API key or cloud cost.
+        from langchain_ollama import ChatOllama
+
+        return ChatOllama(
+            model=settings.ollama_model,
+            base_url=settings.ollama_base_url,
+            temperature=0.3,
+            num_predict=1024,
+        )
+
     from langchain_anthropic import ChatAnthropic
 
     return ChatAnthropic(

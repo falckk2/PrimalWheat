@@ -21,6 +21,7 @@ class StoreListingRequest extends FormRequest
             'format' => ['required', Rule::enum(ListingFormat::class)],
             'title' => ['required', 'string', 'max:255'],
             'description' => ['required', 'string', 'max:5000'],
+            'image' => ['nullable', 'image', 'max:4096'],
             'grain_type' => ['nullable', 'string', 'max:100'],
             'harvest_year' => ['nullable', 'integer', 'min:2000', 'max:'.now()->year],
             'quantity_total' => ['required', 'numeric', 'min:0.1', 'max:100000'],

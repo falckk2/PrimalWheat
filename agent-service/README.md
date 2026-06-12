@@ -16,7 +16,12 @@ POST /api/chat ──> router node (intent classification)
 
 - Knowledge base: `data/grains.json` (curated facts, injected into prompts — no vector DB needed).
 - Conversation memory: in-memory per `session_id` (swappable via the `MemoryStore` interface).
-- LLM: Anthropic Claude via `langchain-anthropic`; a fake model is used when `LLM_PROVIDER=fake`.
+- LLM (set `LLM_PROVIDER`):
+  - `anthropic` — Claude via `langchain-anthropic` (production).
+  - `ollama` — free local models via [Ollama](https://ollama.com) (development). Default model
+    `llama3.2`; set `OLLAMA_MODEL=gemma3:12b` or `qwen3:8b` for better Swedish if your GPU
+    holds them (a 12B model on CPU is too slow to be usable).
+  - `fake` — deterministic model for tests.
 
 ## Run locally
 

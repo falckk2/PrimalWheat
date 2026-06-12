@@ -13,7 +13,7 @@ class Product extends Model
 
     protected $fillable = [
         'category_id', 'slug', 'name_sv', 'name_en', 'description_sv', 'description_en',
-        'price_ore', 'unit', 'stock_quantity', 'grain_info', 'image_path', 'active',
+        'price_ore', 'vat_rate', 'unit', 'stock_quantity', 'grain_info', 'image_path', 'active',
     ];
 
     protected function casts(): array

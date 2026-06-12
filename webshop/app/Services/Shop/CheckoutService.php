@@ -7,12 +7,19 @@ use App\Events\OrderPlaced;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\User;
+use App\Support\Vat;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 class CheckoutService
 {
-    public function __construct(private CartService $cart) {}
+    // Freight is taxed at the standard Swedish rate.
+    private const SHIPPING_VAT_RATE = 25.0;
+
+    public function __construct(
+        private CartService $cart,
+        private ShippingCalculator $shipping,
+    ) {}
 
     /**
      * Turn the cart into an order. Guests are supported: $user may be null,
@@ -42,7 +49,8 @@ class CheckoutService
                 'total_ore' => 0,
             ]);
 
-            $total = 0;
+            $goodsTotal = 0;
+            $vatTotal = 0;
             foreach ($items as $item) {
                 $product = Product::query()->lockForUpdate()->find($item['product']->id);
 
@@ -61,13 +69,26 @@ class CheckoutService
                     'product_name' => $product->name(),
                     'quantity' => $item['quantity'],
                     'unit_price_ore' => $product->price_ore,
+                    'vat_rate' => $product->vat_rate,
                     'line_total_ore' => $item['line_total_ore'],
                 ]);
 
-                $total += $item['line_total_ore'];
+                $goodsTotal += $item['line_total_ore'];
+                $vatTotal += Vat::includedIn($item['line_total_ore'], (float) $product->vat_rate);
             }
 
-            $order->update(['total_ore' => $total]);
+            $shipping = $this->shipping->feeOre(
+                $goodsTotal,
+                $details['delivery_method'],
+                $details['carrier'] ?? null,
+            );
+            $vatTotal += Vat::includedIn($shipping, self::SHIPPING_VAT_RATE);
+
+            $order->update([
+                'total_ore' => $goodsTotal + $shipping,
+                'shipping_ore' => $shipping,
+                'vat_ore' => $vatTotal,
+            ]);
 
             return $order;
         });

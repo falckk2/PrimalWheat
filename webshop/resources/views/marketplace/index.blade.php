@@ -30,6 +30,10 @@
         @forelse ($listings as $listing)
             <a href="{{ route('marketplace.show', $listing) }}"
                class="group rounded-lg border border-stone-200 bg-white p-5 shadow-sm transition hover:shadow-md">
+                @if ($listing->image_path)
+                    <img src="{{ Storage::url($listing->image_path) }}" alt=""
+                         class="-mt-1 mb-3 h-36 w-full rounded object-cover">
+                @endif
                 <div class="mb-2 flex items-center justify-between">
                     <span class="rounded-full px-3 py-0.5 text-xs font-medium
                         {{ $listing->format === \App\Enums\ListingFormat::Fixed ? 'bg-green-100 text-green-800' : '' }}

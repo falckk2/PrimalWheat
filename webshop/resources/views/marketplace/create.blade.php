@@ -7,7 +7,7 @@
             {{ __('PrimalWheat charges a :rate% service fee on completed sales.', ['rate' => config('marketplace.commission_rate') * 100]) }}
         </p>
 
-        <form method="POST" action="{{ route('marketplace.store') }}" class="rounded-lg border border-stone-200 bg-white p-6">
+        <form method="POST" action="{{ route('marketplace.store') }}" enctype="multipart/form-data" class="rounded-lg border border-stone-200 bg-white p-6">
             @csrf
             @include('marketplace.partials.listing-form')
 

@@ -15,7 +15,7 @@ class Listing extends Model
     use HasFactory;
 
     protected $fillable = [
-        'seller_id', 'format', 'title', 'description', 'grain_type', 'harvest_year',
+        'seller_id', 'format', 'title', 'description', 'image_path', 'grain_type', 'harvest_year',
         'quantity_total', 'quantity_available', 'unit', 'price_ore', 'buy_now_price_ore',
         'min_increment_ore', 'ends_at', 'status',
     ];

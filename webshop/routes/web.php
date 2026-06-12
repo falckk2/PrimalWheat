@@ -81,8 +81,10 @@ Route::middleware(['auth', 'profile.complete'])->group(function () {
 Route::get('/requests', [GrainRequestController::class, 'index'])->name('requests.index');
 Route::get('/requests/{grainRequest}', [GrainRequestController::class, 'show'])->name('requests.show');
 
-// ----- FAQ -----
+// ----- FAQ & legal -----
 Route::get('/faq', [FaqController::class, 'index'])->name('faq.index');
+Route::view('/terms', 'legal.terms')->name('legal.terms');
+Route::view('/privacy', 'legal.privacy')->name('legal.privacy');
 
 // ----- AI grain assistant (proxied to the Python agent service) -----
 Route::post('/assistant/chat', [AgentChatController::class, 'chat'])

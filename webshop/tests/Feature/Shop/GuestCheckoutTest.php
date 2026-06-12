@@ -37,7 +37,7 @@ class GuestCheckoutTest extends TestCase
         $order = Order::sole();
         $this->assertNull($order->user_id);
         $this->assertSame('instabox', $order->carrier);
-        $this->assertSame(10000, $order->total_ore);
+        $this->assertSame(15900, $order->total_ore); // 100 kr goods + 59 kr Instabox shipping
         $this->assertSame(OrderStatus::Pending, $order->status);
         $this->assertSame(8.0, (float) $product->fresh()->stock_quantity);
 

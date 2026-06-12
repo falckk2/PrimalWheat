@@ -95,6 +95,7 @@ class DatabaseSeeder extends Seeder
                 'description_sv' => $descSv,
                 'description_en' => $descEn,
                 'price_ore' => $price,
+                'vat_rate' => $category->section === 'tools' ? 25 : 12,
                 'unit' => $unit,
                 'stock_quantity' => $stock,
                 'grain_info' => $grainInfo,

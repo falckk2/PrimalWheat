@@ -20,9 +20,19 @@
                     </li>
                 @endforeach
             </ul>
-            <p class="mt-4 flex justify-between border-t pt-4 font-bold">
+            <div class="mt-4 space-y-1 border-t pt-4 text-sm">
+                <p class="flex justify-between">
+                    <span>{{ __('Shipping') }}</span>
+                    <span>{{ $order->shipping_ore === 0 ? __('Free') : \App\Support\Money::format($order->shipping_ore) }}</span>
+                </p>
+            </div>
+            <p class="mt-3 flex justify-between border-t pt-3 font-bold">
                 <span>{{ __('Total') }}</span>
                 <span>{{ \App\Support\Money::format($order->total_ore) }}</span>
+            </p>
+            <p class="flex justify-between text-xs text-stone-500">
+                <span>{{ __('Of which VAT') }}</span>
+                <span>{{ \App\Support\Money::format($order->vat_ore) }}</span>
             </p>
 
             <div class="mt-6 rounded bg-stone-50 p-4 text-sm text-stone-700">

@@ -58,6 +58,9 @@ class ListingController extends Controller
             'format' => $data['format'],
             'title' => $data['title'],
             'description' => $data['description'],
+            'image_path' => $request->hasFile('image')
+                ? $request->file('image')->store('listings', 'public')
+                : null,
             'grain_type' => $data['grain_type'] ?? null,
             'harvest_year' => $data['harvest_year'] ?? null,
             'quantity_total' => $data['quantity_total'],
@@ -98,6 +101,13 @@ class ListingController extends Controller
                     'unit' => $listing->unit,
                 ]),
             ]);
+        }
+
+        if ($request->hasFile('image')) {
+            if ($listing->image_path !== null) {
+                \Illuminate\Support\Facades\Storage::disk('public')->delete($listing->image_path);
+            }
+            $listing->image_path = $request->file('image')->store('listings', 'public');
         }
 
         $listing->update([

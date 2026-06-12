@@ -3,9 +3,20 @@
 
     <h1 class="mb-6 text-3xl font-bold">{{ __('Checkout') }}</h1>
 
-    <div class="grid gap-10 lg:grid-cols-3">
-        <form method="POST" action="{{ route('checkout.store') }}" class="lg:col-span-2 space-y-6"
-              x-data="{ method: '{{ old('delivery_method', 'pickup_point') }}' }">
+    <div class="grid gap-10 lg:grid-cols-3"
+         x-data="{
+             method: '{{ old('delivery_method', 'pickup_point') }}',
+             carrier: '{{ old('carrier', 'postnord') }}',
+             goods: {{ $totalOre }},
+             fees: {{ \Illuminate\Support\Js::from($shippingFees) }},
+             get shipping() {
+                 if (this.goods >= this.fees.free_threshold) return 0;
+                 if (this.method === 'pickup_point') return this.fees.carriers[this.carrier] ?? this.fees.pickup_point;
+                 return this.fees.home;
+             },
+             kr(ore) { return (ore / 100).toLocaleString('{{ app()->getLocale() === 'sv' ? 'sv-SE' : 'en-GB' }}', { minimumFractionDigits: 2 }) + ' kr'; },
+         }">
+        <form method="POST" action="{{ route('checkout.store') }}" class="lg:col-span-2 space-y-6">
             @csrf
 
             <section class="rounded-lg border border-stone-200 bg-white p-6">
@@ -49,10 +60,10 @@
                 <div x-show="method === 'pickup_point'" class="mt-4 grid gap-4 sm:grid-cols-2">
                     <div>
                         <label class="block text-sm text-stone-600" for="carrier">{{ __('Carrier') }} *</label>
-                        <select id="carrier" name="carrier" class="mt-1 w-full rounded border-stone-300">
-                            <option value="postnord" @selected(old('carrier') === 'postnord')>PostNord</option>
-                            <option value="dsv" @selected(old('carrier') === 'dsv')>DSV</option>
-                            <option value="instabox" @selected(old('carrier') === 'instabox')>Instabox</option>
+                        <select id="carrier" name="carrier" x-model="carrier" class="mt-1 w-full rounded border-stone-300">
+                            <option value="postnord">PostNord</option>
+                            <option value="dsv">DSV</option>
+                            <option value="instabox">Instabox</option>
                         </select>
                     </div>
                     <div>
@@ -97,10 +108,26 @@
                     </li>
                 @endforeach
             </ul>
-            <p class="mt-4 flex justify-between border-t pt-4 font-bold">
+            <div class="mt-4 space-y-1 border-t pt-4 text-sm">
+                <p class="flex justify-between">
+                    <span>{{ __('Goods') }}</span>
+                    <span>{{ \App\Support\Money::format($totalOre) }}</span>
+                </p>
+                <p class="flex justify-between">
+                    <span>{{ __('Shipping') }}</span>
+                    <span x-text="shipping === 0 ? '{{ __('Free') }}' : kr(shipping)"></span>
+                </p>
+                @if ($totalOre < $shippingFees['free_threshold'])
+                    <p class="text-xs text-stone-500">
+                        {{ __('Free shipping on orders over :amount.', ['amount' => \App\Support\Money::format($shippingFees['free_threshold'])]) }}
+                    </p>
+                @endif
+            </div>
+            <p class="mt-3 flex justify-between border-t pt-3 font-bold">
                 <span>{{ __('Total') }}</span>
-                <span>{{ \App\Support\Money::format($totalOre) }}</span>
+                <span x-text="kr(goods + shipping)"></span>
             </p>
+            <p class="text-xs text-stone-400">{{ __('All prices include VAT.') }}</p>
         </aside>
     </div>
 </x-shop-layout>

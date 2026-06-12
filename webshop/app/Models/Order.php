@@ -13,7 +13,8 @@ class Order extends Model
 {
     protected $fillable = [
         'user_id', 'email', 'name', 'phone', 'delivery_method', 'carrier',
-        'pickup_point', 'street', 'postal_code', 'city', 'status', 'total_ore', 'currency',
+        'pickup_point', 'street', 'postal_code', 'city', 'status', 'total_ore',
+        'shipping_ore', 'vat_ore', 'currency',
     ];
 
     protected function casts(): array

@@ -6,6 +6,7 @@ use App\Enums\ListingFormat;
 use App\Enums\ListingStatus;
 use App\Events\AuctionWon;
 use App\Events\BidPlaced;
+use App\Events\MarketplaceOrderPlaced;
 use App\Models\Bid;
 use App\Models\Listing;
 use App\Models\MarketplaceOrder;
@@ -28,7 +29,7 @@ class MarketplaceService
      */
     public function purchase(Listing $listing, User $buyer, float $quantity): MarketplaceOrder
     {
-        return DB::transaction(function () use ($listing, $buyer, $quantity) {
+        $order = DB::transaction(function () use ($listing, $buyer, $quantity) {
             $listing = Listing::query()->lockForUpdate()->findOrFail($listing->id);
 
             $this->assertNotSeller($listing, $buyer);
@@ -54,6 +55,10 @@ class MarketplaceService
                 'kind' => $listing->format === ListingFormat::Fixed ? 'purchase' : 'buy_now',
             ]);
         });
+
+        MarketplaceOrderPlaced::dispatch($order);
+
+        return $order;
     }
 
     public function placeBid(Listing $listing, User $bidder, int $amountOre): Bid
@@ -71,10 +76,14 @@ class MarketplaceService
             }
             $format->validateBid($listing, $amountOre);
 
-            return $listing->bids()->create([
+            $bid = $listing->bids()->create([
                 'user_id' => $bidder->id,
                 'amount_ore' => $amountOre,
             ]);
+
+            $this->extendIfSniped($listing);
+
+            return $bid;
         });
 
         BidPlaced::dispatch($bid);
@@ -134,6 +143,22 @@ class MarketplaceService
 
         if ($order !== null) {
             AuctionWon::dispatch($order);
+        }
+    }
+
+    /**
+     * Anti-sniping: a bid in the final minutes extends the auction so other
+     * bidders get a fair chance to respond (as on Tradera).
+     */
+    private function extendIfSniped(Listing $listing): void
+    {
+        $window = (int) config('marketplace.sniping_window_minutes');
+        $extension = (int) config('marketplace.sniping_extension_minutes');
+
+        if ($listing->ends_at !== null
+            && $window > 0
+            && $listing->ends_at->lte(now()->addMinutes($window))) {
+            $listing->update(['ends_at' => now()->addMinutes($extension)]);
         }
     }
 

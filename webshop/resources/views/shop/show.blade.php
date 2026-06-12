@@ -2,9 +2,14 @@
     <x-slot:title>{{ $product->name() }}</x-slot:title>
 
     <div class="grid gap-10 lg:grid-cols-2">
-        <div class="flex min-h-64 items-center justify-center rounded-lg bg-amber-50 text-8xl">
-            {{ $product->category->section === 'tools' ? '⚙️' : '🌾' }}
-        </div>
+        @if ($product->image_path)
+            <img src="{{ Storage::url($product->image_path) }}" alt="{{ $product->name() }}"
+                 class="max-h-96 w-full rounded-lg object-cover">
+        @else
+            <div class="flex min-h-64 items-center justify-center rounded-lg bg-amber-50 text-8xl">
+                {{ $product->category->section === 'tools' ? '⚙️' : '🌾' }}
+            </div>
+        @endif
 
         <div>
             <p class="text-sm uppercase tracking-wide text-stone-500">{{ $product->category->name() }}</p>

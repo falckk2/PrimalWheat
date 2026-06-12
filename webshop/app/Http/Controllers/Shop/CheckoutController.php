@@ -29,6 +29,12 @@ class CheckoutController extends Controller
         return view('checkout.show', [
             'items' => $this->cart->items(),
             'totalOre' => $this->cart->totalOre(),
+            'shippingFees' => [
+                'home' => config('shipping.fees_ore.home'),
+                'pickup_point' => config('shipping.fees_ore.pickup_point'),
+                'carriers' => config('shipping.carrier_fees_ore'),
+                'free_threshold' => config('shipping.free_threshold_ore'),
+            ],
         ]);
     }
 

@@ -4,7 +4,7 @@
     <div class="mx-auto max-w-3xl">
         <h1 class="mb-6 text-3xl font-bold">{{ __('Edit listing') }}</h1>
 
-        <form method="POST" action="{{ route('marketplace.update', $listing) }}" class="rounded-lg border border-stone-200 bg-white p-6">
+        <form method="POST" action="{{ route('marketplace.update', $listing) }}" enctype="multipart/form-data" class="rounded-lg border border-stone-200 bg-white p-6">
             @csrf
             @method('PATCH')
             @include('marketplace.partials.listing-form', ['listing' => $listing])
