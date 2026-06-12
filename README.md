@@ -72,4 +72,6 @@ cd agent-service && pytest         # API tests with fake LLM
 
 ## Deployment
 
-See [DEPLOY.md](DEPLOY.md) for webbhotell + Cloud Run instructions.
+See [DEPLOY.md](DEPLOY.md) for webbhotell + Cloud Run instructions, and
+[OWNER-TODO.md](OWNER-TODO.md) for the accounts, credentials and decisions
+needed from the owner before launch.
