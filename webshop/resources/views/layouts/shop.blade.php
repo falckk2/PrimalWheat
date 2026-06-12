@@ -18,6 +18,7 @@
                 <nav class="flex items-center gap-5 text-sm font-medium flex-wrap">
                     <a href="{{ route('shop.index') }}" class="hover:text-amber-200">{{ __('Shop') }}</a>
                     <a href="{{ route('marketplace.index') }}" class="hover:text-amber-200">{{ __('Marketplace') }}</a>
+                    <a href="{{ route('farmers.index') }}" class="hover:text-amber-200">{{ __('Farmers') }}</a>
                     <a href="{{ route('requests.index') }}" class="hover:text-amber-200">{{ __('Requests') }}</a>
                     <a href="{{ route('faq.index') }}" class="hover:text-amber-200">{{ __('FAQ') }}</a>
 

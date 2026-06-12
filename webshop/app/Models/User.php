@@ -50,6 +50,11 @@ class User extends Authenticatable implements FilamentUser
         return $this->hasMany(Listing::class, 'seller_id');
     }
 
+    public function orders(): HasMany
+    {
+        return $this->hasMany(Order::class);
+    }
+
     public function bids(): HasMany
     {
         return $this->hasMany(Bid::class);

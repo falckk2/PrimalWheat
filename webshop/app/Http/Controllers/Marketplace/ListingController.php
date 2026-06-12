@@ -18,11 +18,17 @@ class ListingController extends Controller
 
     public function index(Request $request): View
     {
+        $search = trim((string) $request->query('q'));
+
         $listings = Listing::query()
             ->active()
             ->with(['seller', 'bids'])
             ->when($request->query('format'), fn ($q, $format) => $q->where('format', $format))
             ->when($request->query('grain'), fn ($q, $grain) => $q->where('grain_type', $grain))
+            ->when($search !== '', fn ($q) => $q->where(fn ($w) => $w
+                ->where('title', 'like', "%{$search}%")
+                ->orWhere('description', 'like', "%{$search}%")
+                ->orWhere('grain_type', 'like', "%{$search}%")))
             ->latest()
             ->paginate(12)
             ->withQueryString();

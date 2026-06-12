@@ -6,6 +6,15 @@
         <p class="mt-1 text-stone-600">{{ __('Stone-ground flour, whole grains and milling equipment — shipped from our own stock.') }}</p>
     </div>
 
+    <form method="GET" action="{{ route('shop.index') }}" class="mb-4 flex max-w-md gap-2">
+        @if ($section)<input type="hidden" name="section" value="{{ $section }}">@endif
+        <input type="search" name="q" value="{{ request('q') }}" placeholder="{{ __('Search products…') }}"
+               class="flex-1 rounded border-stone-300 focus:border-amber-500 focus:ring-amber-500">
+        <button type="submit" class="rounded bg-amber-700 px-4 py-2 text-sm font-medium text-white hover:bg-amber-600">
+            {{ __('Search') }}
+        </button>
+    </form>
+
     <div class="mb-6 flex flex-wrap items-center gap-2 text-sm">
         <a href="{{ route('shop.index') }}"
            class="rounded-full px-4 py-1.5 {{ ! $section ? 'bg-amber-700 text-white' : 'bg-white border border-stone-300 hover:bg-stone-100' }}">

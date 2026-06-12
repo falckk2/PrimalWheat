@@ -21,6 +21,10 @@
             <h2 class="font-semibold">🧾 {{ __('My purchases') }}</h2>
             <p class="mt-1 text-sm text-stone-500">{{ __('Marketplace orders and auction wins.') }}</p>
         </a>
+        <a href="{{ route('orders.index') }}" class="rounded-lg border border-stone-200 bg-white p-6 shadow-sm hover:shadow-md">
+            <h2 class="font-semibold">📦 {{ __('My orders') }}</h2>
+            <p class="mt-1 text-sm text-stone-500">{{ __('Webshop orders and delivery status.') }}</p>
+        </a>
         <a href="{{ route('conversations.index') }}" class="rounded-lg border border-stone-200 bg-white p-6 shadow-sm hover:shadow-md">
             <h2 class="font-semibold">💬 {{ __('Messages') }}</h2>
             <p class="mt-1 text-sm text-stone-500">{{ __('Conversations with farmers and consumers.') }}</p>

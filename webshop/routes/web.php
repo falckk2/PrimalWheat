@@ -9,6 +9,7 @@ use App\Http\Controllers\ContactDetailsController;
 use App\Http\Controllers\FaqController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\Marketplace\BidController;
+use App\Http\Controllers\Marketplace\FarmerController;
 use App\Http\Controllers\Marketplace\ListingController;
 use App\Http\Controllers\Marketplace\MarketplaceOrderController;
 use App\Http\Controllers\Marketplace\MyListingsController;
@@ -40,6 +41,10 @@ Route::get('/checkout/confirmation/{order}', [CheckoutController::class, 'confir
 Route::get('/pay/mock/{payment}', [MockPaymentController::class, 'show'])->name('payments.mock.show');
 Route::post('/pay/mock/{payment}/pay', [MockPaymentController::class, 'pay'])->name('payments.mock.pay');
 Route::post('/pay/mock/{payment}/fail', [MockPaymentController::class, 'fail'])->name('payments.mock.fail');
+
+// ----- Farmer directory (public) -----
+Route::get('/farmers', [FarmerController::class, 'index'])->name('farmers.index');
+Route::get('/farmers/{farmer}', [FarmerController::class, 'show'])->name('farmers.show');
 
 // ----- Marketplace (browsing is public) -----
 Route::get('/marketplace', [ListingController::class, 'index'])->name('marketplace.index');
@@ -103,6 +108,8 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/profile/contact-details', [ContactDetailsController::class, 'edit'])->name('contact-details.edit');
     Route::put('/profile/contact-details', [ContactDetailsController::class, 'update'])->name('contact-details.update');
+
+    Route::get('/orders', [\App\Http\Controllers\Shop\OrderHistoryController::class, 'index'])->name('orders.index');
 });
 
 require __DIR__.'/auth.php';
