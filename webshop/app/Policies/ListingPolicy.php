@@ -22,6 +22,7 @@ class ListingPolicy
 
     public function cancel(User $user, Listing $listing): bool
     {
-        return $this->update($user, $listing);
+        return $this->update($user, $listing)
+            && ! $listing->orders()->exists();
     }
 }

@@ -63,6 +63,8 @@ class CheckoutService
                 }
 
                 $product->decrement('stock_quantity', $item['quantity']);
+                
+                $lineTotalOre = (int) round($product->price_ore * $item['quantity']);
 
                 $order->items()->create([
                     'product_id' => $product->id,
@@ -70,11 +72,11 @@ class CheckoutService
                     'quantity' => $item['quantity'],
                     'unit_price_ore' => $product->price_ore,
                     'vat_rate' => $product->vat_rate,
-                    'line_total_ore' => $item['line_total_ore'],
+                    'line_total_ore' => $lineTotalOre,
                 ]);
 
-                $goodsTotal += $item['line_total_ore'];
-                $vatTotal += Vat::includedIn($item['line_total_ore'], (float) $product->vat_rate);
+                $goodsTotal += $lineTotalOre;
+                $vatTotal += Vat::includedIn($lineTotalOre, (float) $product->vat_rate);
             }
 
             $shipping = $this->shipping->feeOre(

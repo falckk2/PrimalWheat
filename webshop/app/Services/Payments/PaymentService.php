@@ -19,6 +19,13 @@ class PaymentService
     /** Create a pending payment and return the checkout URL to redirect to. */
     public function start(Order|MarketplaceOrder $payable): string
     {
+        $existing = $payable->payment;
+
+        if ($existing !== null && $existing->status === PaymentStatus::Pending) {
+            // Reuse the existing pending payment instead of creating a duplicate.
+            return $this->provider->initiate($existing);
+        }
+
         $payment = $payable->payment()->create([
             'provider' => $this->provider->name(),
             'amount_ore' => $payable instanceof Order ? $payable->total_ore : $payable->item_total_ore,

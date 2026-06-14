@@ -22,7 +22,7 @@ class MixedFormat extends AuctionFormat
     {
         return $listing->isActive()
             && $listing->buy_now_price_ore !== null
-            && ! $listing->bids()->exists();
+            && ($listing->relationLoaded('bids') ? $listing->bids->isEmpty() : ! $listing->bids()->exists());
     }
 
     public function purchasePriceOre(Listing $listing, float $quantity): int

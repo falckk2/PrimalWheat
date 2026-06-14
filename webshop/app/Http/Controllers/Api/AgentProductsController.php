@@ -6,15 +6,22 @@ use App\Http\Controllers\Controller;
 use App\Models\Product;
 use App\Support\Money;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 
 /**
- * Public, read-only catalog feed consumed by the agent service so the
+ * Read-only catalog feed consumed by the agent service so the
  * assistant can recommend real, in-stock products.
+ * Requires a valid X-API-Key header matching the configured agent API key.
  */
 class AgentProductsController extends Controller
 {
-    public function index(): JsonResponse
+    public function index(Request $request): JsonResponse
     {
+        $apiKey = config('agent.api_key');
+        if ($apiKey && $request->header('X-API-Key') !== $apiKey) {
+            abort(401, 'Invalid API key.');
+        }
+
         $products = Product::query()
             ->active()
             ->with('category')

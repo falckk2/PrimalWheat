@@ -28,11 +28,12 @@ class BidController extends Controller
     /** Lightweight polling endpoint for live price updates on the listing page. */
     public function status(Listing $listing): JsonResponse
     {
-        $listing->load('bids');
+        $highestBid = $listing->bids()->orderByDesc('amount_ore')->value('amount_ore');
+        $bidCount = $listing->bids()->count();
 
         return response()->json([
-            'current_price' => Money::format($listing->currentPriceOre()),
-            'bid_count' => $listing->bids->count(),
+            'current_price' => Money::format($highestBid ?? $listing->price_ore),
+            'bid_count' => $bidCount,
             'active' => $listing->isActive(),
             'ends_at' => $listing->ends_at?->toIso8601String(),
         ]);
